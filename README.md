@@ -24,3 +24,21 @@ Keep image captions specific: name the scene or structure and mention the releva
 ## Git collaboration
 
 The checked-out project lives at `/root/gpufree-data/AnchorWorld-website` on the GPU server. Commit changes on a feature branch and merge them into `main` when ready. Avoid editing the same card or scene entry in parallel to reduce merge conflicts.
+
+### Clone from the server
+
+```bash
+git clone ssh://root@183.147.142.40:31843/root/gpufree-data/AnchorWorld-website.git
+cd AnchorWorld-website
+git switch -c your-name/case-updates
+```
+
+After making changes:
+
+```bash
+git add index.html script.js assets/
+git commit -m "Add world examples"
+git push -u origin your-name/case-updates
+```
+
+SSH access to the server is required. For collaboration, use individual SSH accounts or keys; avoid sharing the root password.
