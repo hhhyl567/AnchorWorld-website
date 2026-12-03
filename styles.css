@@ -15,3 +15,4 @@
 
 .orbit-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-note{display:flex;align-items:center;justify-content:center;gap:10px;color:#555;font-size:15px;margin:-4px 0 10px}.guide-sketch{width:44px;height:44px;border:1px solid var(--line);border-radius:3px;background:#fff}@media(max-width:640px){.orbit-grid.two{grid-template-columns:1fr 1fr}}
 .teaser img,.method figure img{height:auto}.method figure img{width:100%}.fig-pdf{color:var(--link);text-decoration:none;white-space:nowrap;font-size:14px}.fig-pdf:hover{text-decoration:underline}
+.orbit-video{display:block;width:100%;aspect-ratio:960/616;object-fit:contain;background:#fff}

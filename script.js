@@ -1,90 +1,9 @@
-const ORBIT_FRAMES = 96;
-const ORBIT_START = 12;
-
-class OrbitViewer {
-  constructor(el) {
-    this.el = el;
-    this.img = el.querySelector("img");
-    this.frame = ORBIT_START;
-    this.cache = new Map();
-    this.wanted = false;
-    this.setName(el.dataset.orbit);
-    el.addEventListener("pointerdown", (e) => this.down(e));
-    el.addEventListener("pointermove", (e) => this.move(e));
-    el.addEventListener("pointerup", (e) => this.up(e));
-    el.addEventListener("pointercancel", (e) => this.up(e));
-    el.addEventListener("keydown", (e) => this.key(e));
-    new IntersectionObserver((entries, obs) => {
-      if (entries.some((x) => x.isIntersecting)) {
-        this.wanted = true;
-        this.preload();
-        obs.disconnect();
-      }
-    }, { rootMargin: "200px" }).observe(el);
-  }
-
-  src(i) {
-    return `assets/orbits/${this.name}/${String(i).padStart(3, "0")}.webp`;
-  }
-
-  setName(name) {
-    this.name = name;
-    this.frame = ORBIT_START;
-    this.cache = new Map();
-    this.img.src = this.src(this.frame);
-    if (this.wanted) this.preload();
-  }
-
-  preload() {
-    for (let k = 0; k < ORBIT_FRAMES; k++) {
-      const i = (ORBIT_START + (k % 2 ? -(k + 1) / 2 : k / 2) + ORBIT_FRAMES) % ORBIT_FRAMES;
-      if (this.cache.has(i)) continue;
-      const im = new Image();
-      im.decoding = "async";
-      im.src = this.src(i);
-      this.cache.set(i, im);
-    }
-  }
-
-  show(i) {
-    this.frame = ((i % ORBIT_FRAMES) + ORBIT_FRAMES) % ORBIT_FRAMES;
-    this.img.src = this.src(this.frame);
-  }
-
-  down(e) {
-    if (e.button !== undefined && e.button !== 0) return;
-    this.dragX = e.clientX;
-    this.dragFrame = this.frame;
-    try { this.el.setPointerCapture(e.pointerId); } catch (_) {}
-    this.el.classList.add("dragging", "used");
-    if (!this.wanted) {
-      this.wanted = true;
-      this.preload();
-    }
-  }
-
-  move(e) {
-    if (this.dragX === undefined) return;
-    const perFrame = this.el.clientWidth / ORBIT_FRAMES * 1.25;
-    this.show(this.dragFrame + Math.round((e.clientX - this.dragX) / perFrame));
-  }
-
-  up(e) {
-    if (this.dragX === undefined) return;
-    this.dragX = undefined;
-    this.el.classList.remove("dragging");
-    if (this.el.hasPointerCapture(e.pointerId)) this.el.releasePointerCapture(e.pointerId);
-  }
-
-  key(e) {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
-    this.el.classList.add("used");
-    this.show(this.frame + (e.key === "ArrowLeft" ? -2 : 2));
-  }
-}
-
-const viewers = new Map([...document.querySelectorAll(".orbit-viewer")].map((el) => [el, new OrbitViewer(el)]));
+const orbitVideos = [...document.querySelectorAll(".orbit-video")];
+const onScreen = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) e.target.play().catch(() => {});
+  else e.target.pause();
+}), { rootMargin: "100px" });
+orbitVideos.forEach((v) => onScreen.observe(v));
 
 const cases = {
   river: { src: "assets/river-world.png", alt: "River path Gaussian world", caption: "River path · Forest, river, and urban region · Scene seed 42" },
@@ -105,7 +24,9 @@ tabs.forEach((tab) => tab.addEventListener("click", () => {
   });
   img.src = item.src;
   img.alt = item.alt;
-  viewers.get(orbit).setName(key);
-  orbit.setAttribute("aria-label", `${key[0].toUpperCase()}${key.slice(1)} world. Drag or use the arrow keys to rotate.`);
+  orbit.poster = `assets/orbits/${key}.jpg`;
+  orbit.src = `assets/orbits/${key}.mp4`;
+  orbit.play().catch(() => {});
+  orbit.setAttribute("aria-label", `${key[0].toUpperCase()}${key.slice(1)} world rotating through 360°`);
   caption.textContent = item.caption;
 }));
