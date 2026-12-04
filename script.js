@@ -30,3 +30,32 @@ tabs.forEach((tab) => tab.addEventListener("click", () => {
   orbit.setAttribute("aria-label", `${key[0].toUpperCase()}${key.slice(1)} world rotating through 360°`);
   caption.textContent = item.caption;
 }));
+
+const player = document.getElementById("player");
+const playerVideo = player.querySelector("video");
+const playerCaption = player.querySelector("figcaption");
+function openPlayer(src, poster, text) {
+  playerVideo.poster = poster;
+  playerVideo.src = src;
+  playerCaption.textContent = text;
+  player.showModal();
+  playerVideo.play().catch(() => {});
+}
+function closePlayer() {
+  playerVideo.pause();
+  playerVideo.removeAttribute("src");
+  playerVideo.load();
+  if (player.open) player.close();
+}
+player.addEventListener("click", (e) => { if (e.target === player || e.target.closest(".player-close")) closePlayer(); });
+player.addEventListener("close", closePlayer);
+document.querySelectorAll(".play-card").forEach((b) => b.addEventListener("click", () => {
+  openPlayer(b.dataset.video, b.querySelector("img").src, b.closest("figure").querySelector("figcaption").textContent);
+}));
+orbitVideos.forEach((v) => {
+  v.title = "Click to enlarge";
+  v.addEventListener("click", () => {
+    const cap = v.closest("figure").querySelector("figcaption");
+    openPlayer(v.currentSrc || v.src, v.poster, cap ? cap.textContent : "");
+  });
+});
