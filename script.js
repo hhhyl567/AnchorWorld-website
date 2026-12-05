@@ -57,3 +57,17 @@ function closePlayer() {
 player.addEventListener("click", (e) => { if (e.target === player || e.target.closest(".player-close")) closePlayer(); });
 player.addEventListener("close", closePlayer);
 document.querySelectorAll(".play-card").forEach((b) => b.addEventListener("click", () => openPlayer(b)));
+
+const mainVideo = document.getElementById("main-video");
+let autoPausing = false;
+let userPaused = false;
+mainVideo.addEventListener("pause", () => { if (!autoPausing) userPaused = true; autoPausing = false; });
+mainVideo.addEventListener("play", () => { userPaused = false; });
+new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) {
+    if (!userPaused && mainVideo.paused) mainVideo.play().catch(() => {});
+  } else if (!mainVideo.paused) {
+    autoPausing = true;
+    mainVideo.pause();
+  }
+}, { threshold: 0.5 }).observe(mainVideo);
