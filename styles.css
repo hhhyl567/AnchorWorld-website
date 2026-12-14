@@ -24,3 +24,5 @@
 .resource-buttons{gap:6px}.resource-buttons .resource-button{font-size:15px;padding:8px 16px;gap:7px}.resource-icon{width:15px;height:15px}
 .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}.gallery-grid>figure:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}.gallery-grid figcaption{font-size:14px}
 @media(max-width:600px){.gallery-grid{grid-template-columns:1fr}}
+
+.citation{max-width:900px;margin:0 auto 8px;padding:18px 0 22px;border-top:1px solid var(--line)}.citation h2{font:700 25px/1.25 Georgia,'Times New Roman',serif;text-align:left;margin:4px 0 14px}.citation pre{margin:0;background:#f2f5f2;border-radius:6px;padding:16px 18px;overflow:auto;white-space:pre-wrap;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1c1c1c}
